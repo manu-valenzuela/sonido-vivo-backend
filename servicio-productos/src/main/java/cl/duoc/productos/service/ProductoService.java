@@ -22,22 +22,17 @@ public class ProductoService {
     private final MarcaService marcaService;
 
     @Transactional(readOnly = true)
+    // Los filtros se combinan: cada uno que llega reduce el resultado de los anteriores
     public List<ProductoResponse> listarTodos(Long categoriaId, Long marcaId, Boolean enOferta, String busqueda) {
-        List<Producto> productos;
+        String texto = (busqueda == null) ? "" : busqueda.trim().toLowerCase();
 
-        if (categoriaId != null) {
-            productos = productoRepository.findByCategoriaId(categoriaId);
-        } else if (marcaId != null) {
-            productos = productoRepository.findByMarcaId(marcaId);
-        } else if (Boolean.TRUE.equals(enOferta)) {
-            productos = productoRepository.findByEnOfertaTrue();
-        } else if (busqueda != null && !busqueda.isBlank()) {
-            productos = productoRepository.findByNombreContainingIgnoreCase(busqueda.trim());
-        } else {
-            productos = productoRepository.findAll();
-        }
-
-        return productos.stream().map(this::toResponse).toList();
+        return productoRepository.findAll().stream()
+                .filter(p -> categoriaId == null || p.getCategoria().getId().equals(categoriaId))
+                .filter(p -> marcaId == null || p.getMarca().getId().equals(marcaId))
+                .filter(p -> !Boolean.TRUE.equals(enOferta) || Boolean.TRUE.equals(p.getEnOferta()))
+                .filter(p -> texto.isEmpty() || p.getNombre().toLowerCase().contains(texto))
+                .map(this::toResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)

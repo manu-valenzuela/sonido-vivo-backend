@@ -16,18 +16,6 @@ public interface ProductoRepository extends JpaRepository<Producto, String> {
     @EntityGraph(attributePaths = {"categoria", "marca"})
     Optional<Producto> findWithDetailsById(String id);
 
-    @EntityGraph(attributePaths = {"categoria", "marca"})
-    List<Producto> findByCategoriaId(Long categoriaId);
-
-    @EntityGraph(attributePaths = {"categoria", "marca"})
-    List<Producto> findByMarcaId(Long marcaId);
-
-    @EntityGraph(attributePaths = {"categoria", "marca"})
-    List<Producto> findByEnOfertaTrue();
-
-    @EntityGraph(attributePaths = {"categoria", "marca"})
-    List<Producto> findByNombreContainingIgnoreCase(String nombre);
-
     boolean existsByCategoriaId(Long categoriaId);
 
     boolean existsByMarcaId(Long marcaId);
