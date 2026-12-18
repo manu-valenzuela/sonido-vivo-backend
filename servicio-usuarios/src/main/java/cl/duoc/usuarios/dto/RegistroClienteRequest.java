@@ -1,6 +1,7 @@
 package cl.duoc.usuarios.dto;
 
 import cl.duoc.usuarios.validation.RunValido;
+import cl.duoc.usuarios.validation.ReglasTexto;
 import jakarta.validation.constraints.*;
 import lombok.Data;
 
@@ -15,10 +16,12 @@ public class RegistroClienteRequest {
 
     @NotBlank(message = "El nombre es obligatorio")
     @Size(max = 50, message = "El nombre no puede superar los 50 caracteres")
+    @Pattern(regexp = ReglasTexto.SOLO_LETRAS, message = "El nombre solo puede contener letras")
     private String nombre;
 
     @NotBlank(message = "Los apellidos son obligatorios")
     @Size(max = 100, message = "Los apellidos no pueden superar los 100 caracteres")
+    @Pattern(regexp = ReglasTexto.SOLO_LETRAS, message = "Los apellidos solo pueden contener letras")
     private String apellidos;
 
     @NotBlank(message = "El email es obligatorio")
@@ -39,8 +42,10 @@ public class RegistroClienteRequest {
 
     @NotBlank(message = "La dirección es obligatoria")
     @Size(max = 300, message = "La dirección no puede superar los 300 caracteres")
+    @Pattern(regexp = ReglasTexto.LETRAS_Y_SIMBOLOS, message = "La dirección contiene caracteres no permitidos")
     private String direccion;
 
+    @NotNull(message = "La región es obligatoria")
     private Long regionId;
 
     @NotNull(message = "La comuna es obligatoria")
